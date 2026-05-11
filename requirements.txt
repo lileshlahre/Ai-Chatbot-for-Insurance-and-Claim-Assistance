@@ -1,0 +1,13 @@
+flask
+torch
+torchvision
+torchaudio
+pymupdf
+faiss-cpu
+numpy
+nltk
+rank_bm25
+sentence-transformers
+transformers
+accelerate
+scipy

@@ -1,0 +1,82 @@
+# LIC RAG System - Windows Complete Requirements
+# Python 3.10+ required (3.11 recommended)
+# Generated from working Linux environment
+#
+# IMPORTANT: Install PyTorch FIRST before this file!
+# See WINDOWS_SETUP.md for complete instructions.
+
+# ============ Core ML Frameworks ============
+accelerate==1.12.0
+transformers==4.57.3
+huggingface-hub==0.36.0
+safetensors==0.7.0
+tokenizers==0.22.1
+
+# ============ Embedding & Reranking ============
+sentence-transformers==5.1.2
+
+# ============ Vector Store ============
+faiss-cpu==1.13.0
+
+# ============ Web Framework ============
+Flask==3.1.2
+flask-cors==6.0.1
+Werkzeug==3.1.4
+
+# ============ PDF Processing ============
+PyMuPDF==1.26.6
+
+# ============ NLP ============
+nltk==3.9.2
+rank-bm25==0.2.2
+regex==2025.11.3
+
+# ============ Scientific Computing ============
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2
+
+# ============ LangChain ============
+langchain==1.2.0
+langchain-core==1.2.5
+langchain-community==0.4.1
+langchain-text-splitters==1.1.0
+
+# ============ Audio Processing ============
+soundfile==0.13.1
+sentencepiece==0.2.1
+
+# ============ Utilities ============
+tqdm==4.67.1
+pydantic==2.12.5
+python-dotenv==1.2.1
+requests==2.32.5
+bcrypt==5.0.0
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+click==8.3.1
+blinker==1.9.0
+
+# ============ Database ============
+SQLAlchemy==2.0.45
+
+# ============ Data Processing ============
+pandas==2.3.3
+pyarrow==22.0.0
+datasets==4.4.1
+orjson==3.11.5
+
+# ============ Testing ============
+pytest==9.0.2
+
+# ============ Additional Dependencies ============
+joblib==1.5.2
+filelock==3.20.0
+PyYAML==6.0.3
+certifi==2025.11.12
+charset-normalizer==3.4.4
+idna==3.11
+urllib3==2.3.0
+packaging==25.0
+typing_extensions==4.15.0

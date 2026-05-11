@@ -1,0 +1,199 @@
+{
+    "policies": [
+        {
+            "policy_name": "LIC Bima Ratna",
+            "uin": "512N345V02",
+            "policy_type": "Money Back",
+            "specs": {
+                "min_sum_assured": 500000,
+                "max_sum_assured": "No Limit",
+                "sum_assured_multiples": 25000,
+                "policy_terms": [
+                    15,
+                    20,
+                    25
+                ],
+                "premium_paying_terms": {
+                    "15": 11,
+                    "20": 16,
+                    "25": 21
+                },
+                "min_entry_age": {
+                    "15_year_term": "5 years (completed)",
+                    "20_25_year_term": "90 days (completed)"
+                },
+                "max_entry_age": {
+                    "15_year_term": 55,
+                    "20_year_term": 50,
+                    "25_year_term": 45
+                },
+                "guaranteed_additions": {
+                    "years_1_to_5": 50,
+                    "years_6_to_10": 55,
+                    "years_11_to_25": 60
+                },
+                "survival_benefit_schedule": [
+                    {
+                        "term": 15,
+                        "years": [
+                            13,
+                            14
+                        ],
+                        "percentage": 25
+                    },
+                    {
+                        "term": 20,
+                        "years": [
+                            18,
+                            19
+                        ],
+                        "percentage": 25
+                    },
+                    {
+                        "term": 25,
+                        "years": [
+                            23,
+                            24
+                        ],
+                        "percentage": 25
+                    }
+                ],
+                "maturity_benefit": "50% of Basic Sum Assured + Accrued Guaranteed Additions",
+                "death_benefit": "Higher of 125% of Basic Sum Assured or 7 times Annualized Premium (Min 105% of premiums paid)",
+                "loan_facility": {
+                    "min_period": "After 2 years",
+                    "max_percentage": {
+                        "in_force": "90% of Surrender Value",
+                        "paid_up": "80% of Surrender Value"
+                    }
+                }
+            },
+            "extracted_tables": {
+                "premium_table": "See extracted_tables['premium_table'] in structured output",
+                "surrender_value_factors": "See extracted_tables['surrender_value_table'] in structured output"
+            }
+        },
+        {
+            "policy_name": "LIC's Bima Jyoti",
+            "uin": "512N339V03",
+            "plan_number": "760",
+            "policy_type": "Endowment (Non-Par, Non-Linked)",
+            "specs": {
+                "primary_purpose": "Guaranteed Lumpsum Savings",
+                "min_sum_assured": 125000,
+                "max_sum_assured": "No Limit (Subject to Underwriting)",
+                "sum_assured_multiples": {
+                    "range_125k_to_275k": 5000,
+                    "above_275k": 25000
+                },
+                "eligibility": {
+                    "min_entry_age": "30 days (completed)",
+                    "max_entry_age": 60,
+                    "min_maturity_age": 18,
+                    "max_maturity_age": {
+                        "standard": 75,
+                        "posp_channel": 65
+                    },
+                    "policy_terms": [
+                        15,
+                        16,
+                        17,
+                        18,
+                        19,
+                        20
+                    ],
+                    "premium_paying_term_calculation": "Policy Term minus 5 years"
+                },
+                "guaranteed_additions": {
+                    "rate": 50,
+                    "unit": "Per Rs. 1000 Basic Sum Assured",
+                    "frequency": "Added at the end of each policy year",
+                    "condition": "Payable on Death or Maturity"
+                },
+                "payout_structure": {
+                    "survival_benefit": "None (Lumpsum at maturity only)",
+                    "maturity_benefit": "Basic Sum Assured + Accrued Guaranteed Additions",
+                    "death_benefit": "Higher of: (125% of Basic Sum Assured) OR (7 x Annualized Premium). Min 105% of total premiums paid."
+                },
+                "financial_flexibility": {
+                    "loan_availability": "After payment of at least 1 full year's premium",
+                    "loan_interest_rate_2024_25": "9.5% p.a. compounding half-yearly",
+                    "settlement_option_interest_2024_25": "5.07% p.a. effective"
+                },
+                "riders_available": [
+                    "Accidental Death and Disability Benefit Rider",
+                    "Accident Benefit Rider",
+                    "New Term Assurance Rider",
+                    "Premium Waiver Benefit Rider"
+                ]
+            },
+            "extracted_tables": {
+                "premium_rebates": {
+                    "mode_rebate": {
+                        "yearly": "2% of Tabular Premium",
+                        "half_yearly": "1% of Tabular Premium",
+                        "quarterly_monthly": "Nil"
+                    },
+                    "high_sum_assured_rebate": [
+                        {
+                            "range": "1,25,000 to 2,75,000",
+                            "rebate": "Nil"
+                        },
+                        {
+                            "range": "3,00,000 to 4,75,000",
+                            "rebate": "Rs. 4.00 per 1000"
+                        },
+                        {
+                            "range": "5,00,000 to 9,75,000",
+                            "rebate": "Rs. 5.00 per 1000"
+                        },
+                        {
+                            "range": "10,00,000 and above",
+                            "rebate": "Rs. 6.00 per 1000"
+                        }
+                    ]
+                },
+                "settlement_option_min_installment": {
+                    "monthly": 5000,
+                    "quarterly": 15000,
+                    "half_yearly": 25000,
+                    "yearly": 50000
+                },
+                "surrender_value_factors_sample": {
+                    "description": "Guaranteed Surrender Value (GSV) factors for Policy Term 20",
+                    "factors": [
+                        {
+                            "policy_year": 1,
+                            "percent": 0.0
+                        },
+                        {
+                            "policy_year": 2,
+                            "percent": 30.0
+                        },
+                        {
+                            "policy_year": 3,
+                            "percent": 35.0
+                        },
+                        {
+                            "policy_year": 4,
+                            "percent": 50.0
+                        },
+                        {
+                            "policy_year": 10,
+                            "percent": 57.5
+                        },
+                        {
+                            "policy_year": 19,
+                            "percent": 90.0
+                        }
+                    ]
+                }
+            },
+            "posp_restrictions": {
+                "max_sum_assured": 2500000,
+                "max_maturity_age": 65,
+                "riders_allowed": false
+            }
+        }
+    ]
+}

@@ -1,0 +1,598 @@
+{
+  "timestamp": "2026-04-07T15:10:08.007061",
+  "summary": {
+    "total_pdfs": 68,
+    "successful_extractions": 68,
+    "failed_extractions": 0,
+    "total_kg_triples": 1682,
+    "unique_relations": 19,
+    "unique_policies": 39
+  },
+  "extraction_details": {
+    "uin_found": 68,
+    "policy_name_found": 68,
+    "death_benefit_formula_found": 68,
+    "eligibility_found": 68,
+    "survival_benefits_found": 3,
+    "guaranteed_additions_found": 3,
+    "riders_found": 47,
+    "tables_extracted": 835
+  },
+  "policies_extracted": [
+    {
+      "file": "102259 LIC_Linked Accident Benefit Rider Sales Brochure_OCT 24.pdf",
+      "policy_name": "S Jeevan Shiromani",
+      "uin": "512A211V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.82
+    },
+    {
+      "file": "102260_Accidental Death and Disability Benefit Rider Sales Brochure.pdf",
+      "policy_name": "S Jeevan Shiromani",
+      "uin": "512B209V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.77
+    },
+    {
+      "file": "102268- Jeevan Utsav Sales Brochure.pdf",
+      "policy_name": "S Jeevan Utsav",
+      "uin": "512N363V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.72
+    },
+    {
+      "file": "102294- Amritbaal Sales Brochure_MAR 25.pdf",
+      "policy_name": "102294- Amritbaal   Mar 25",
+      "uin": "512N365V02",
+      "policy_type": "Endowment",
+      "confidence": 0.8099999999999999
+    },
+    {
+      "file": "CIS Modified LIC_s Bima Ratna.pdf",
+      "policy_name": "S Bima Ratna",
+      "uin": "512N345V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "CIS Modified LIC_s Jeevan Azad.pdf",
+      "policy_name": "S Jeevan Azad",
+      "uin": "512N348V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "CIS _Bima Jyoti_with UIN.pdf",
+      "policy_name": "S Bima Jyoti",
+      "uin": "512N339V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "CIS _Jeevan Anand_715 (1).pdf",
+      "policy_name": "New Jeevan Anand",
+      "uin": "512N279V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "CIS _Jeevan Anand_715.pdf",
+      "policy_name": "New Jeevan Anand",
+      "uin": "512N279V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "CIS _Jeevan Labh_736.pdf",
+      "policy_name": "S Jeevan Labh",
+      "uin": "512N304V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "CIS _Jeevan Umang-website.pdf",
+      "policy_name": "S Jeevan Umang",
+      "uin": "512N312V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "CIS _jeevan utsav -Website_ R.pdf",
+      "policy_name": "S Jeevan Utsav",
+      "uin": "512N363V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "CIS _Modified LIC_s Bima Shree_V03_website (1).pdf",
+      "policy_name": "S Bima Shree",
+      "uin": "512N316V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.82
+    },
+    {
+      "file": "CIS _Nav Jeevan Shree_website.pdf",
+      "policy_name": "Nav Jeevan Shree",
+      "uin": "512N387V01",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "CIS _New Endowment Plan_714.pdf",
+      "policy_name": "New Endowment Plan 714",
+      "uin": "512N277V03",
+      "policy_type": "Endowment",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "CIS _Single Premium Endowment Plan_717.pdf",
+      "policy_name": "Single Premium Endowment Plan 717",
+      "uin": "512N283V03",
+      "policy_type": "Endowment",
+      "confidence": 0.73
+    },
+    {
+      "file": "CIS_Amritbaal01102024.pdf",
+      "policy_name": "Amritbaal01102024",
+      "uin": "512N365V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "CIS_Jeevan Lakshya.pdf",
+      "policy_name": "S Jeevan Lakshya",
+      "uin": "512N297V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final CIS_LIC_s New Endowment Plan.pdf",
+      "policy_name": "S New Endowment Plan",
+      "uin": "512N277V03",
+      "policy_type": "Endowment",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final CIS_MB20.pdf",
+      "policy_name": "Mb20",
+      "uin": "512N280V03",
+      "policy_type": "Money Back",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final CIS_MB25.pdf",
+      "policy_name": "Mb25",
+      "uin": "512N278V03",
+      "policy_type": "Money Back",
+      "confidence": 0.73
+    },
+    {
+      "file": "Final document with logo_MB20.pdf",
+      "policy_name": "With Logo Mb20",
+      "uin": "512N280V03",
+      "policy_type": "Money Back",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final Policy Document LIC_s Bima Jyoti V03_website.pdf",
+      "policy_name": "S Bima Jyoti",
+      "uin": "512N339V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final Policy document with logo_LIC_s New Money Back Plan_25 years.pdf",
+      "policy_name": "With Logo  S New Money Back Plan 25 Years",
+      "uin": "512N278V03",
+      "policy_type": "Money Back",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final Policy Document _LIC_s New Endowment Plan.pdf",
+      "policy_name": "S New Endowment Plan",
+      "uin": "512N277V03",
+      "policy_type": "Endowment",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final Policy Doc_LIC_s New ChidrensMoney BackPlan_website.pdf",
+      "policy_name": "Doc  S New Chidrensmoney Backplan Website",
+      "uin": "512N296V03",
+      "policy_type": "Money Back",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final Policy doc_LIC_s New Endowment_V03_website.pdf",
+      "policy_name": "Doc  S New Endowment V03 Website",
+      "uin": "512N277V03",
+      "policy_type": "Endowment",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final Policy Doc_LIC_s New Jeevan Anand_V03_website.pdf",
+      "policy_name": "New Jeevan Anand",
+      "uin": "512N279V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final Policy doc_LIC_s New SP Endowment_V03_website.pdf",
+      "policy_name": "Doc  S New Sp Endowment V03 Website",
+      "uin": "512N283V03",
+      "policy_type": "Endowment",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final Pol_Endorsement Modified TAR_V02_12112024.pdf",
+      "policy_name": "Pol Endorsement Modified Tar V02 12112024",
+      "uin": "512B210V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final_ Policy Document LIC_s Amritbaal 300924_cc_with_logo.pdf",
+      "policy_name": "S Amritbaal 300924 Cc With Logo",
+      "uin": "512N365V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "Final_CIS _LIC_s New ChildrensMoney_BackPlanV03.pdf",
+      "policy_name": "S New Childrensmoney Backplanv03",
+      "uin": "512N296V03",
+      "policy_type": "Money Back",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final_CIS _Nav Jeevan Shree - Single Premium.pdf",
+      "policy_name": "Nav Jeevan Shree",
+      "uin": "512N390V01",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final_Policy Docs_LIC_s Jeevan Labh_V03_website.pdf",
+      "policy_name": "S Jeevan Labh",
+      "uin": "512N304V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final_Policy Document_Nav Jeeavan Shree-SP.pdf",
+      "policy_name": "Nav Jeevan Shree",
+      "uin": "512N390V01",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Final_Policy Document_Nav Jeevan Shree_website.pdf",
+      "policy_name": "Nav Jeevan Shree",
+      "uin": "512N387V01",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "LIC Jeevan Lakshya Sales Brochure_Eng_05.06.2025.pdf",
+      "policy_name": "Lic Jeevan \nLakshya",
+      "uin": "512N297V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.77
+    },
+    {
+      "file": "Lic NEW Bima Ratna  Broucher sales Brochure.pdf",
+      "policy_name": "S Bima Ratna",
+      "uin": "512N345V02",
+      "policy_type": "Endowment",
+      "confidence": 0.8800000000000001
+    },
+    {
+      "file": "Lic NEW ENDOWMENT PLAN 2024  4x9 inches wxh single pages.pdf -8th cut Final - 24.10.24.pdf",
+      "policy_name": "New Endowment Plan",
+      "uin": "512N277V03",
+      "policy_type": "Endowment",
+      "confidence": 0.77
+    },
+    {
+      "file": "Lic NEW Jeevan Anand 2024  4x9 inches wxh single page - FINAL - 24.10.24.pdf",
+      "policy_name": "New Jeevan Anand Plan",
+      "uin": "512N279V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "Lic NEW Jeevan Azad_Final_S Broucher_English_ 4x9 inches  new single pages.pdf",
+      "policy_name": "S Jeevan Azad",
+      "uin": "512N348V02",
+      "policy_type": "Endowment",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "LICs New Endowment sales brochure Eng.pdf",
+      "policy_name": "New Endowment Plan",
+      "uin": "512N277V03",
+      "policy_type": "Endowment",
+      "confidence": 0.77
+    },
+    {
+      "file": "LICs-New Jeevan Anand sales brochure Eng_11072025.pdf",
+      "policy_name": "New Jeevan Anand Plan",
+      "uin": "512N279V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.82
+    },
+    {
+      "file": "LIC_Bima Shree _Sales Brochure_4 inch x 9 inch_Eng (3) (1).pdf",
+      "policy_name": "S Bima Shree",
+      "uin": "512N316V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.82
+    },
+    {
+      "file": "LIC_Children money back_Sales Brochure_4 inch x 9 inch_Eng (2).pdf",
+      "policy_name": "Children Money Back   4 Inch X 9 Inch Eng (2)",
+      "uin": "512N296V03",
+      "policy_type": "Money Back",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "LIC_Jeevan labh_Sales Brochure_4 inch x 9 inch_Eng (3).pdf",
+      "policy_name": "S Jeevan Labh",
+      "uin": "512N304V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.77
+    },
+    {
+      "file": "LIC_Jeevan Umang_Sales Brochure_4 inch x 9 inch_Eng (1).pdf",
+      "policy_name": "S Jeevan Umang",
+      "uin": "512N312V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "LIC_Money Back 20 yrs Sales Brochure.pdf",
+      "policy_name": "Money Back 20 Yrs",
+      "uin": "512N280V03",
+      "policy_type": "Money Back",
+      "confidence": 0.82
+    },
+    {
+      "file": "LIC_Money Back 25 yrs Sales Brochure.pdf",
+      "policy_name": "Money Back 25 Yrs",
+      "uin": "512N278V03",
+      "policy_type": "Money Back",
+      "confidence": 0.82
+    },
+    {
+      "file": "LIC_NavJeevanShree_SalesBrochureEng_08072025.pdf",
+      "policy_name": "Nav Jeevan Shree",
+      "uin": "512N387V01",
+      "policy_type": "Endowment",
+      "confidence": 0.8099999999999999
+    },
+    {
+      "file": "LIC_New Term Assurance Rider_Sales Brochure_4 inch x 9 inch_Eng Single.pdf",
+      "policy_name": "New Term Assurance Rider   4 Inch X 9 Inch Eng Single",
+      "uin": "512B210V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.77
+    },
+    {
+      "file": "Lic_NEW_Bima_Ratna_Broucher_sales_Brochure.pdf",
+      "policy_name": "S Bima Ratna",
+      "uin": "512N345V02",
+      "policy_type": "Endowment",
+      "confidence": 0.8800000000000001
+    },
+    {
+      "file": "LIC_s Modified BIMA JYOTI Plan_Sales Brochure _Eng ..pdf",
+      "policy_name": "S Bima Jyoti",
+      "uin": "512N339V03",
+      "policy_type": "Endowment",
+      "confidence": 0.0
+    },
+    {
+      "file": "LIC_Single prem Nav Jeevan Shree_Sales Brochure_Eng single.pdf",
+      "policy_name": "Nav Jeevan Shree",
+      "uin": "512N390V01",
+      "policy_type": "Endowment",
+      "confidence": 0.77
+    },
+    {
+      "file": "LIC_Single Premium Endowment plan_Sales Brochure_4 inch x 9 inch_Eng . (1).pdf",
+      "policy_name": "Single Premium Endowment Plan   4 Inch X 9 Inch Eng . (1)",
+      "uin": "512N283V03",
+      "policy_type": "Endowment",
+      "confidence": 0.82
+    },
+    {
+      "file": "Modified_Policy_doc_Bima_Shree_V03_website.pdf",
+      "policy_name": "S Bima Shree",
+      "uin": "512N316V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "Modif_Policy Document LICs New Jeevan Anand_715.pdf",
+      "policy_name": "New Jeevan Anand",
+      "uin": "512N279V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "Policy Document Modified LIC_s Bima Ratna.pdf",
+      "policy_name": "S Bima Ratna",
+      "uin": "512N345V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.8800000000000001
+    },
+    {
+      "file": "Policy Document Modified LIC_s Jeevan Azad.pdf",
+      "policy_name": "S Jeevan Azad",
+      "uin": "512N348V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "Policy Document_LIC_s Jeevan Lakshya_CC.pdf",
+      "policy_name": "S Jeevan Lakshya",
+      "uin": "512N297V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "PolicyDocument-Jeevan Utsav-V02-withlogo.pdf",
+      "policy_name": "S Jeevan Utsav",
+      "uin": "512N363V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "Policy_doc_Jeevan_Umang_290924-withlogo.pdf",
+      "policy_name": "S Jeevan Umang",
+      "uin": "512N312V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.0
+    },
+    {
+      "file": "RiderEndorsement_AB Rider-V03-01102024-withlogo.pdf",
+      "policy_name": "Riderendorsement Ab Rider-V03-01102024-Withlogo",
+      "uin": "512B203V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "RiderEndorsement_ADDB Rider-V02-01102024-withlogo.pdf",
+      "policy_name": "Riderendorsement Addb Rider-V02-01102024-Withlogo",
+      "uin": "512B209V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.73
+    },
+    {
+      "file": "RiderEndorsement_LinkedAB Rider-V02-01102024-withlogo.pdf",
+      "policy_name": "Riderendorsement Linkedab Rider-V02-01102024-Withlogo",
+      "uin": "512A211V02",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "RiderEndorsement_PWB Rider-V04-withlogo.pdf",
+      "policy_name": "Riderendorsement Pwb Rider-V04-Withlogo",
+      "uin": "512B204V04",
+      "policy_type": "Term Insurance",
+      "confidence": 0.6799999999999999
+    },
+    {
+      "file": "Sales Brochure_AB Rider_cc.pdf",
+      "policy_name": "S Jeevan Shiromani",
+      "uin": "512B203V03",
+      "policy_type": "Term Insurance",
+      "confidence": 0.77
+    },
+    {
+      "file": "Sales Brouchure PremiumWaiverBenefit Rider-Single.pdf",
+      "policy_name": "Brouchure Premiumwaiverbenefit Rider-Single",
+      "uin": "512B204V04",
+      "policy_type": "Term Insurance",
+      "confidence": 0.77
+    }
+  ],
+  "low_confidence_items": [
+    {
+      "file": "Final CIS_MB20.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final document with logo_MB20.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final Policy document with logo_LIC_s New Money Back Plan_25 years.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final Policy Document _LIC_s New Endowment Plan.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final Policy doc_LIC_s New Endowment_V03_website.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final Policy Doc_LIC_s New Jeevan Anand_V03_website.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final_ Policy Document LIC_s Amritbaal 300924_cc_with_logo.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Final_Policy Document_Nav Jeevan Shree_website.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "LIC_s Modified BIMA JYOTI Plan_Sales Brochure _Eng ..pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Modified_Policy_doc_Bima_Shree_V03_website.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Modif_Policy Document LICs New Jeevan Anand_715.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Policy Document Modified LIC_s Jeevan Azad.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Policy Document_LIC_s Jeevan Lakshya_CC.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "PolicyDocument-Jeevan Utsav-V02-withlogo.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    },
+    {
+      "file": "Policy_doc_Jeevan_Umang_290924-withlogo.pdf",
+      "confidence": 0.0,
+      "missing_fields": []
+    }
+  ],
+  "errors": [],
+  "kg_relations": {
+    "hasPolicyType": 68,
+    "hasMaturityBenefit": 68,
+    "hasPolicyTerm": 24,
+    "hasKeyFeature": 99,
+    "hasPremiumEntry": 786,
+    "hasRider": 152,
+    "hasMaxEntryAge": 5,
+    "hasDeathBenefitFormula": 68,
+    "hasSurvivalBenefit": 18,
+    "hasMaxSumAssured": 68,
+    "hasTATForGrievance": 68,
+    "hasDeathBenefitMinimum": 40,
+    "hasUIN": 68,
+    "hasMinSumAssured": 6,
+    "hasLoanFacility": 60,
+    "hasGuaranteedAddition": 5,
+    "hasMinEntryAge": 5,
+    "hasTATForDeathClaim": 68,
+    "hasPremiumPayingTerm": 6
+  }
+}

@@ -1,0 +1,432 @@
+import os
+import json
+import re
+import time
+import hashlib
+import torch
+    "reranker": None,
+    "model": None,
+    "tokenizer": None,
+    "audio_processor": None,
+    "audio_model": None,
+    "docs": [],
+    "doc_embeddings": None,
+    "faiss_index": None,
+    "kg_facts": [],
+    "kg_embeddings": None
+}
+
+# === HELPER FUNCTIONS ===
+def hash_text(text):
+    return hashlib.sha256(text.encode('utf-8', errors='ignore')).hexdigest()[:16]
+
+def clean_text(s):
+    s = re.sub(r"<\|.*?\|>", "", s)
+    s = re.sub(r"[ \t]+", " ", s)
+    return s.strip()
+
+def clean_for_bm25(text):
+    text = re.sub(r"Life Insurance Corporation.*?India", "", text, flags=re.I)
+    text = re.sub(r"[^\w\s\.\,\:\;\-\(\)\%₹]", " ", text)
+    return clean_text(text)
+
+def get_plan_name(filename):
+    PLAN_MAP = {
+        "amritbaal": "Amritbaal", "bima jyoti": "Bima Jyoti", "jeevan azad": "Jeevan Azad",
+        "jeevan labh": "Jeevan Labh", "jeevan lakshya": "Jeevan Lakshya",
+        "new endowment": "New Endowment", "new jeevan anand": "New Jeevan Anand",
+        "jeevan umang": "Jeevan Umang", "jeevan utsav": "Jeevan Utsav"
+    }
+    name = filename.lower()
+    for key, plan in PLAN_MAP.items():
+        if key in name: return plan
+    return "Unknown Plan"
+
+# === MODEL LOADING ===
+def load_models():
+    print("⏳ Loading Embedder...")
+    state["embedder"] = SentenceTransformer(EMBED_MODEL, device=DEVICE_EMBEDDER)
+    
+    print(f"⏳ Loading Reranker ({DEVICE_RERANKER})...")
+    state["reranker"] = CrossEncoder(RERANK_MODEL, max_length=512, device=DEVICE_RERANKER)
+    
+    print(f"⏳ Loading LLM ({DEVICE_LLM})...")
+    state["tokenizer"] = AutoTokenizer.from_pretrained(GEN_MODEL, trust_remote_code=True)
+    state["model"] = AutoModelForCausalLM.from_pretrained(
+        GEN_MODEL,
+        torch_dtype=torch.float16 if "cuda" in DEVICE_LLM else torch.float32,
+        device_map=DEVICE_LLM,
+        trust_remote_code=True
+    )
+    state["model"].eval()
+
+    print(f"⏳ Loading Seamless M4T ({AUDIO_MODEL}) on {DEVICE_AUDIO}...")
+    try:
+        state["audio_processor"] = AutoProcessor.from_pretrained(AUDIO_MODEL)
+        dtype = torch.float16 if "cuda" in DEVICE_AUDIO else torch.float32
+        state["audio_model"] = SeamlessM4TModel.from_pretrained(
+            AUDIO_MODEL, 
+            torch_dtype=dtype
+        ).to(DEVICE_AUDIO)
+        state["audio_model"].eval()
+        print("✅ Audio Models Loaded.")
+    except Exception as e:
+        print(f"❌ Failed to load Audio Model: {e}")
+
+    print("✅ All Models Loaded.")
+
+# === INDEXING LOGIC ===
+def load_data():
+    index_data = []
+    if os.path.exists(INDEX_PATH):
+        with open(INDEX_PATH, "r", encoding="utf-8") as f:
+            index_data = json.load(f)
+    
+    state["docs"] = []
+    texts = []
+    
+    for item in index_data:
+        path = os.path.join(UPLOAD_FOLDER, item["chunk_file"])
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                text = f.read().strip()
+            state["docs"].append({**item, "text": text})
+            texts.append(text)
+
+    if not texts:
+        return
+
+    # Load or Create Embeddings
+    current_hashes = [hash_text(t) for t in texts]
+    loaded_cache = False
+    
+    if os.path.exists(EMBEDDINGS_CACHE_PATH):
+        try:
+            cache = torch.load(EMBEDDINGS_CACHE_PATH)
+            if cache.get("chunk_hashes") == current_hashes:
+                state["doc_embeddings"] = cache["embeddings"]
+                if os.path.exists(FAISS_INDEX_PATH):
+                    state["faiss_index"] = faiss.read_index(FAISS_INDEX_PATH)
+                loaded_cache = True
+        except Exception as e:
+            print(f"Cache load failed: {e}")
+
+    if not loaded_cache:
+        print("⚠️ Regenerating Embeddings...")
+        embeddings = state["embedder"].encode(texts, convert_to_tensor=True, normalize_embeddings=True)
+        if embeddings.is_cuda: embeddings = embeddings.cpu()
+        state["doc_embeddings"] = embeddings
+        
+        # Build FAISS
+        embeddings_np = embeddings.numpy()
+        dim = embeddings_np.shape[1]
+        index = faiss.IndexHNSWFlat(dim, 32)
+        index.hnsw.efConstruction = 80
+        index.add(embeddings_np)
+        state["faiss_index"] = index
+        faiss.write_index(index, FAISS_INDEX_PATH)
+        
+        torch.save({"embeddings": embeddings, "chunk_hashes": current_hashes}, EMBEDDINGS_CACHE_PATH)
+
+    # Load KG
+    if os.path.exists(KG_PATH):
+        with open(KG_PATH, "r") as f:
+            state["kg_facts"] = json.load(f).get("facts", [])
+        
+        kg_texts = [f"{f['subject']}: {f['object']}" for f in state["kg_facts"]]
+        if kg_texts:
+            state["kg_embeddings"] = state["embedder"].encode(kg_texts, convert_to_tensor=True, normalize_embeddings=True)
+            if state["kg_embeddings"].is_cuda: state["kg_embeddings"] = state["kg_embeddings"].cpu()
+
+# === RETRIEVAL LOGIC ===
+def hybrid_retrieve(query):
+    if not state["docs"] or state["faiss_index"] is None:
+        return []
+    
+    # FAISS Search
+    q_emb = state["embedder"].encode(query, convert_to_tensor=True, normalize_embeddings=True)
+    if q_emb.is_cuda: q_emb = q_emb.cpu()
+    D, I = state["faiss_index"].search(q_emb.numpy().reshape(1, -1), RAG_TOP_K * 2)
+    
+    faiss_hits = {int(i): float(d) for i, d in zip(I[0], D[0]) if d > 0.3}
+    
+    # BM25 Search
+    tokenized_corpus = [nltk.word_tokenize(clean_for_bm25(d["text"]).lower()) for d in state["docs"]]
+    bm25 = BM25Okapi(tokenized_corpus)
+    bm25_scores = bm25.get_scores(nltk.word_tokenize(clean_for_bm25(query).lower()))
+    
+    # Combine
+    combined_scores = {}
+    for i in faiss_hits:
+        norm_bm25 = (bm25_scores[i] - min(bm25_scores)) / (max(bm25_scores) - min(bm25_scores) + 1e-6)
+        combined_scores[i] = HYBRID_ALPHA * faiss_hits[i] + (1 - HYBRID_ALPHA) * norm_bm25
+
+    # Rerank
+    top_ids = sorted(combined_scores, key=combined_scores.get, reverse=True)[:RAG_TOP_K]
+    if state["reranker"]:
+        passages = [state["docs"][i]["text"] for i in top_ids]
+        pairs = [[query, p] for p in passages]
+        scores = state["reranker"].predict(pairs)
+        reranked = sorted(zip(top_ids, scores), key=lambda x: x[1], reverse=True)
+        return [{"corpus_id": i, "score": float(s)} for i, s in reranked]
+    
+    return [{"corpus_id": i, "score": combined_scores[i]} for i in top_ids]
+
+def query_kg_search(query):
+    if not state["kg_facts"] or state["kg_embeddings"] is None:
+        return "No structured fact found."
+    q_emb = state["embedder"].encode(query, convert_to_tensor=True, normalize_embeddings=True)
+    if q_emb.is_cuda: q_emb = q_emb.cpu()
+    hits = util.semantic_search(q_emb, state["kg_embeddings"], top_k=3)[0]
+    
+    matches = []
+    for hit in hits:
+        if hit["score"] > 0.65:
+            f = state["kg_facts"][hit["corpus_id"]]
+            matches.append(f"[{get_plan_name(f['source'])}] {f['subject']}: {f['object']}")
+    return "\n".join(matches) if matches else "No structured fact found."
+
+# === FLASK ROUTES ===
+
+@app.route('/health', methods=['GET'])
+def health_check():
+    return jsonify({"status": "healthy", "model": GEN_MODEL, "audio_model": AUDIO_MODEL})
+
+@app.route('/upload', methods=['POST'])
+def upload_files():
+    if 'files' not in request.files:
+        return jsonify({"error": "No file part"}), 400
+    
+    files = request.files.getlist('files')
+    new_index_entries = []
+    
+    # Load current index
+    current_index = []
+    if os.path.exists(INDEX_PATH):
+        with open(INDEX_PATH, 'r') as f: current_index = json.load(f)
+
+    for file in files:
+        if file and file.filename.endswith('.pdf'):
+            filename = secure_filename(file.filename)
+            path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(path)
+            
+            # Extract text (Simplified)
+            with fitz.open(path) as doc:
+                text = "\n".join([page.get_text() for page in doc])
+            
+            chunks = [text[i:i+CHUNK_SIZE] for i in range(0, len(text), CHUNK_SIZE)]
+            current_index = [x for x in current_index if x['original_file'] != filename]
+            
+            for i, chunk in enumerate(chunks):
+                c_filename = f"{os.path.splitext(filename)[0]}_c{i:04d}.txt"
+                c_path = os.path.join(UPLOAD_FOLDER, c_filename)
+                with open(c_path, "w", encoding="utf-8") as f:
+                    f.write(chunk)
+                
+                new_index_entries.append({
+                    "original_file": filename,
+                    "chunk_file": c_filename,
+                    "source": filename,
+                    "text_hash": hash_text(chunk)
+                })
+    
+    current_index.extend(new_index_entries)
+    with open(INDEX_PATH, 'w') as f:
+        json.dump(current_index, f)
+    
+    load_data()
+    return jsonify({"message": "Files uploaded and indexed successfully", "chunks_added": len(new_index_entries)})
+
+@app.route('/ask', methods=['POST'])
+def ask_question():
+    data = request.json
+    query = data.get('query')
+    
+    if not query:
+        return jsonify({"error": "No query provided"}), 400
+
+    kg_context = query_kg_search(query)
+    rag_hits = hybrid_retrieve(query)
+    
+    rag_context = ""
+    for hit in rag_hits:
+        if hit["score"] > RETRIEVAL_SCORE_THRESHOLD:
+            doc = state["docs"][hit["corpus_id"]]
+            source = doc.get('source', 'Unknown Source')
+            text = doc.get('text', '')
+            rag_context += f"[{source}] {text[:800]}\n\n"
+
+    system_prompt = (
+        "You are LIC Assistant. Use ONLY context. NEVER hallucinate.\n"
+        "Context:\n" + rag_context[:2500] + "\n\nKG:\n" + kg_context[:1000]
+    )
+    
+    messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": query}]
+    input_text = state["tokenizer"].apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = state["tokenizer"](input_text, return_tensors="pt").to(DEVICE_LLM)
+
+    def generate():
+        streamer = TextIteratorStreamer(state["tokenizer"], skip_prompt=True, skip_special_tokens=True)
+        generation_kwargs = dict(
+            input_ids=inputs.input_ids,
+            attention_mask=inputs.attention_mask,
+            max_new_tokens=GEN_MAX_NEW_TOKENS,
+            temperature=0.3,
+            do_sample=True,
+            streamer=streamer
+        )
+        thread = threading.Thread(target=state["model"].generate, kwargs=generation_kwargs)
+        thread.start()
+        for new_text in streamer:
+            yield new_text
+
+    return Response(stream_with_context(generate()), content_type='text/plain')
+
+@app.route('/voice_ask', methods=['POST'])
+def voice_ask():
+    if state["audio_model"] is None:
+        return jsonify({"error": "Audio model not loaded."}), 500
+
+    if 'audio' not in request.files:
+        return jsonify({"error": "No audio file provided"}), 400
+
+    audio_file = request.files['audio']
+    temp_filename = f"temp_in_{int(time.time())}.wav"
+    temp_path = os.path.join(app.config['UPLOAD_FOLDER'], temp_filename)
+    
+    try:
+        audio_file.save(temp_path)
+        
+        # Load using local path
+        waveform, sample_rate = torchaudio.load(temp_path)
+        
+        # Resample if needed
+        if sample_rate != 16000:
+            resampler = torchaudio.transforms.Resample(orig_freq=sample_rate, new_freq=16000)
+            waveform = resampler(waveform)
+
+    except Exception as e:
+        print(f"Error loading audio: {e}")
+        return jsonify({"error": "Failed to process audio file"}), 500
+    finally:
+        # Cleanup input file
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+
+    # 1. Transcribe (ASR)
+    inputs = state["audio_processor"](audio=waveform, return_tensors="pt", sampling_rate=16000).to(DEVICE_AUDIO)
+    output_tokens = state["audio_model"].generate(**inputs, tgt_lang="eng", generate_speech=False)
+    
+    # === FIX: Handle ModelOutput Object ===
+    # SeamlessM4T might return a GenerateEncoderDecoderOutput object instead of raw tensor
+    if hasattr(output_tokens, "sequences"):
+        output_tokens = output_tokens.sequences
+
+    # === FIX: Aggressive Flattening for Decoding ===
+    # The error 'list object cannot be interpreted as an integer' usually means we are passing 
+    # a list of lists (nested) to decode(), or the tensor shape is (1, 1, seq).
+    # We must flatten it to a single list of integers.
+    
+    def flatten_tokens(tokens):
+        if isinstance(tokens, torch.Tensor):
+            tokens = tokens.cpu().tolist()
+        
+        # If it's a list, check if it's nested
+        if isinstance(tokens, list):
+            if not tokens:
+                return []
+            # If the first element is a list, flatten the first element
+            if isinstance(tokens[0], list):
+                return flatten_tokens(tokens[0])
+            return tokens
+        return [tokens] # Scalar fallback
+
+    try:
+        final_ids = flatten_tokens(output_tokens)
+        print(f"DEBUG: Token IDs (first 10): {final_ids[:10]}") # Debug log
+        transcribed_text = state["audio_processor"].tokenizer.decode(final_ids, skip_special_tokens=True)
+    except Exception as e:
+        print(f"Decoding Error: {e}")
+        return jsonify({"error": f"Transcription decoding failed: {str(e)}"}), 500
+    
+    print(f"🗣️ User said: {transcribed_text}")
+
+    # 2. RAG Retrieval
+    kg_context = query_kg_search(transcribed_text)
+    rag_hits = hybrid_retrieve(transcribed_text)
+    
+    rag_context = ""
+    for hit in rag_hits:
+        if hit["score"] > RETRIEVAL_SCORE_THRESHOLD:
+            doc = state["docs"][hit["corpus_id"]]
+            rag_context += f"[{doc.get('source', '')}] {doc.get('text', '')[:800]}\n\n"
+
+    system_prompt = (
+        "You are a helpful LIC Assistant. Keep answers concise for speech.\n"
+        "Context:\n" + rag_context[:2000] + "\n\nKG:\n" + kg_context[:800]
+    )
+    
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": transcribed_text}
+    ]
+    
+    input_text = state["tokenizer"].apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    llm_inputs = state["tokenizer"](input_text, return_tensors="pt").to(DEVICE_LLM)
+    
+    # Generate text response
+    generated_ids = state["model"].generate(
+        llm_inputs.input_ids,
+        attention_mask=llm_inputs.attention_mask,
+        max_new_tokens=256,
+        temperature=0.3,
+        do_sample=True
+    )
+    generated_ids = [
+        output_ids[len(input_ids):] for input_ids, output_ids in zip(llm_inputs.input_ids, generated_ids)
+    ]
+    response_text = state["tokenizer"].batch_decode(generated_ids, skip_special_tokens=True)[0]
+    
+    print(f"🤖 Bot replied: {response_text}")
+
+    # 3. Generate Audio Response (TTS)
+    tts_inputs = state["audio_processor"](text=response_text, src_lang="eng", return_tensors="pt").to(DEVICE_AUDIO)
+    audio_array_tensor = state["audio_model"].generate(**tts_inputs, tgt_lang="eng", generate_speech=True)[0]
+    
+    # Convert tensor to wav bytes
+    audio_array = audio_array_tensor.cpu().numpy().squeeze()
+    sample_rate_out = state["audio_model"].config.sampling_rate or 16000
+    
+    wav_io = io.BytesIO()
+    scipy.io.wavfile.write(wav_io, sample_rate_out, audio_array)
+    wav_bytes = wav_io.getvalue()
+    audio_base64 = base64.b64encode(wav_bytes).decode('utf-8')
+
+    return jsonify({
+        "user_transcription": transcribed_text,
+        "bot_response": response_text,
+        "audio_base64": audio_base64
+    })
+
+@app.route('/clear', methods=['POST'])
+def clear_data():
+    files_to_remove = [INDEX_PATH, KG_PATH, EMBEDDINGS_CACHE_PATH, FAISS_INDEX_PATH]
+    for f in files_to_remove:
+        if os.path.exists(f):
+            os.remove(f)
+    
+    state["docs"] = []
+    state["doc_embeddings"] = None
+    state["faiss_index"] = None
+    
+    return jsonify({"message": "All indexes and cache cleared."})
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+if __name__ == '__main__':
+    load_models()
+    load_data()
+    app.run(host='0.0.0.0', port=5000, debug=False, use_reloader=False)

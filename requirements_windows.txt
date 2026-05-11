@@ -1,0 +1,56 @@
+# LIC RAG System - Windows Compatible Requirements
+# Python 3.10+ required
+# 
+# Install with: pip install -r requirements_windows.txt
+#
+# For CUDA support on Windows, install PyTorch separately first:
+#   pip install torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+# For CPU-only:
+#   pip install torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+
+# ============ Core ML Frameworks ============
+transformers==4.57.3
+accelerate==1.12.0
+huggingface-hub==0.36.0
+safetensors==0.7.0
+tokenizers==0.22.1
+
+# ============ Embedding & Reranking ============
+sentence-transformers==5.1.2
+
+# ============ Vector Store ============
+faiss-cpu==1.13.0
+
+# ============ Web Framework ============
+Flask==3.1.2
+flask-cors==6.0.1
+Werkzeug==3.1.4
+
+# ============ PDF Processing ============
+PyMuPDF==1.26.6
+
+# ============ NLP ============
+nltk==3.9.2
+rank-bm25==0.2.2
+regex==2025.11.3
+
+# ============ Scientific Computing ============
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2
+
+# ============ LangChain ============
+langchain==1.2.0
+langchain-core==1.2.5
+langchain-community==0.4.1
+langchain-text-splitters==1.1.0
+
+# ============ Audio Processing ============
+soundfile==0.13.1
+sentencepiece==0.2.1
+
+# ============ Utilities ============
+tqdm==4.67.1
+pydantic==2.12.5
+python-dotenv==1.2.1
+requests==2.32.5
